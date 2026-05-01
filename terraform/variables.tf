@@ -1,25 +1,21 @@
-#variable "aws_access_key" {
-#  description = "Your AWS Access Key"
-#  type        = string
-#}
-
-#variable "aws_secret_key" {
-#  description = "Your AWS Secret Key"
-#  type        = string
-#}
-
 variable "aws_region" {
   description = "AWS region for deployment"
   type        = string
   default     = "ap-south-1"
 }
 
-#variable "key_name" {
-#  description = "Name of your EC2 key pair"
-#  type        = string
-#}
-
 variable "stage" {
-  description = "Environment stage: dev or prod"
+  description = "Deployment environment"
   type        = string
+
+  validation {
+    condition     = contains(["dev", "staging", "prod"], var.stage)
+    error_message = "stage must be one of: dev, staging, prod"
+  }
+}
+
+variable "instance_type" {
+  description = "EC2 instance type"
+  type        = string
+  default     = "t2.micro"
 }
