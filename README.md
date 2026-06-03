@@ -2,6 +2,8 @@
 
 This project automates the deployment of an EC2 instance on AWS using Terraform. The instance installs Java 21, clones a GitHub repo, and deploys a web application.
 
+
+# It contains 2 branches - assingnment 1 and 2 do check out them for more info. Cheers!
 ---
 
 ## 🚀 Features
